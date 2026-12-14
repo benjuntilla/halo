@@ -1,0 +1,74 @@
+{
+  "rows": 600,
+  "parsed": {
+    "mean": 0.9966666666666667,
+    "n": 600
+  },
+  "ipa_per": {
+    "mean": 0.34147370534200583,
+    "n": 600
+  },
+  "ipa_em": {
+    "mean": 0.16333333333333333,
+    "n": 600
+  },
+  "language_acc": {
+    "mean": 0.6433333333333333,
+    "n": 600
+  },
+  "native_per": {
+    "mean": 0.3157440359812145,
+    "n": 489
+  },
+  "native_em": {
+    "mean": 0.18609406952965235,
+    "n": 489
+  },
+  "english_per": {
+    "mean": 0.6345795043163465,
+    "n": 114
+  },
+  "english_em": {
+    "mean": 0.08771929824561403,
+    "n": 114
+  },
+  "respell_em": {
+    "mean": 0,
+    "n": 42
+  },
+  "respell_cer": {
+    "mean": 0.6912578162578162,
+    "n": 42
+  },
+  "ipa_per_by_stratum": {
+    "person/say-my-name": {
+      "mean": 0.2723964368964369,
+      "n": 200
+    },
+    "person/wikipedia": {
+      "mean": 0.4400402052701067,
+      "n": 200
+    },
+    "place/wikipedia": {
+      "mean": 0.31198447385947387,
+      "n": 200
+    }
+  },
+  "settings": {
+    "eval_file": "/mnt/pron/heldout-v2/test.jsonl",
+    "n": "600",
+    "seed": "0",
+    "stratify": "kind,source",
+    "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+    "lora": "",
+    "base_url": "",
+    "api_key_env": "",
+    "workers": "8",
+    "temperature": "0.0",
+    "top_p": "1.0",
+    "max_tokens": "300",
+    "sampling_seed": "0",
+    "max_model_len": "2048",
+    "max_lora_rank": "64"
+  }
+}

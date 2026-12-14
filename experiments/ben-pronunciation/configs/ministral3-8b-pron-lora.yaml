@@ -1,0 +1,63 @@
+# SFT — Ministral 3 8B LoRA on tag-free name pronunciation (name in, {"language", "ipa"} JSON out), one H100.
+# examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml with the 8B release: LoRA on the language model's
+# projections only, so the Pixtral tower loads and stays frozen (text_only_model is refused for mistral3).
+# Rows come from data/make_sft.py and carry the check's system prompt, so the hub template adds no dated default.
+# See agent-docs/models/ministral3.md and experiments/ben-pronunciation/README.md (Training v1).
+# Launch (configs/modal_pron.py::train_sft writes `dataset` and `report_to` into a per-run copy):
+#   PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True torchrun --nproc_per_node=1 scripts/training/sft.py <this config>
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false               # Liger has no applier for this class; on, the run only warns
+
+# --- Dataset ---
+dataset:
+  - /mnt/pron/sft/train.jsonl
+conversation_field: messages
+test_size: 0.01
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+# The language model's projections only. A name list (q_proj, ..., down_proj) also matches Pixtral's attention and
+# feed-forward, and all-linear adapts the tower and the projector too.
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 32
+per_device_eval_batch_size: 32
+num_train_epochs: 2.0
+gradient_accumulation_steps: 1        # rows are ~100 tokens: 32 conversations per step on one GPU
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 32
+seed: 42
+
+# --- Sequence Length & Packing ---
+max_length: 512
+packing: false
+
+# --- Output ---
+output_dir: /mnt/pron/checkpoints/ministral3-8b-pron-lora
+eval_strategy: steps
+eval_steps: 200
+save_strategy: steps
+save_steps: 0.125                     # an eighth of the run (a quarter epoch at 2 epochs): a death costs that much
+save_total_limit: 2                   # every save deletes older checkpoints: copy an evaluated one to its own path first
+save_only_model: false  # keep optimizer and RNG state so a resume is exact (~2 GB for this ~180 M-param adapter)
+
+# --- Logging ---
+logging_steps: 5
+logging_first_step: true
+report_to: none
+project_name: halo-pronunciation
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+# [/INST] immediately precedes the assistant content, so it is the completions marker; the span ends at </s>.
+assistant_message_template: "[/INST]"

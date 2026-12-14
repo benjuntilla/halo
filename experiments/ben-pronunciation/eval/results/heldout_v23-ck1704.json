@@ -1,0 +1,74 @@
+{
+  "rows": 600,
+  "parsed": {
+    "mean": 0.9983333333333333,
+    "n": 600
+  },
+  "ipa_per": {
+    "mean": 0.2163634595679734,
+    "n": 600
+  },
+  "ipa_em": {
+    "mean": 0.38333333333333336,
+    "n": 600
+  },
+  "language_acc": {
+    "mean": 0.8183333333333334,
+    "n": 600
+  },
+  "native_per": {
+    "mean": 0.18833411972002628,
+    "n": 489
+  },
+  "native_em": {
+    "mean": 0.42535787321063395,
+    "n": 489
+  },
+  "english_per": {
+    "mean": 0.4854712538923065,
+    "n": 114
+  },
+  "english_em": {
+    "mean": 0.19298245614035087,
+    "n": 114
+  },
+  "respell_em": {
+    "mean": 0.19047619047619047,
+    "n": 42
+  },
+  "respell_cer": {
+    "mean": 0.5743627210013764,
+    "n": 42
+  },
+  "ipa_per_by_stratum": {
+    "person/say-my-name": {
+      "mean": 0.14030466755466756,
+      "n": 200
+    },
+    "person/wikipedia": {
+      "mean": 0.3332896516531932,
+      "n": 200
+    },
+    "place/wikipedia": {
+      "mean": 0.17549605949605948,
+      "n": 200
+    }
+  },
+  "settings": {
+    "eval_file": "/mnt/pron/heldout-v2/test.jsonl",
+    "n": "600",
+    "seed": "0",
+    "stratify": "kind,source",
+    "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+    "lora": "/mnt/pron/checkpoints/ministral3-8b-pron-v23/checkpoint-1704",
+    "base_url": "",
+    "api_key_env": "",
+    "workers": "8",
+    "temperature": "0.0",
+    "top_p": "1.0",
+    "max_tokens": "300",
+    "sampling_seed": "0",
+    "max_model_len": "2048",
+    "max_lora_rank": "64"
+  }
+}

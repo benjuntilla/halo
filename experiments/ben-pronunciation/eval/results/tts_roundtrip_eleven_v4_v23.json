@@ -1,0 +1,202 @@
+{
+ "experiment": "speech round trip: Eleven v4 speaks the name (plain spelling or inline IPA), wav2vec2 recognizes phones, notation-agnostic PER against the gold reading",
+ "date": "2026-12-09",
+ "tts": {
+  "provider": "ElevenLabs via Composio MCP",
+  "model_id": "eleven_v4",
+  "voice_id": "21m00Tcm4TlvDq8ikWAM",
+  "voice_name": "Janet",
+  "voice_settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "use_speaker_boost": true
+  },
+  "seed": 0,
+  "output_format": "mp3_44100_128",
+  "text": "bare name or /IPA/ only, no carrier sentence",
+  "clips_for_these_rows": 1011,
+  "characters_for_these_rows": 8720,
+  "characters_synthesized_in_cache": 9746,
+  "failed_calls_in_cache": 0
+ },
+ "recognizer": {
+  "model": "facebook/wav2vec2-lv-60-espeak-cv-ft",
+  "device": "cpu",
+  "decoding": "greedy CTC",
+  "postprocessing": "tone digits stripped (recognizers.py); no stress tokens in vocabulary"
+ },
+ "scoring": {
+  "metric": "ipa_metrics.score agnostic PER, gold = score.py's reading per id",
+  "fidelity": "PER of recognized phones against the arm's own input IPA",
+  "bootstrap": "paired over rows, 10000 resamples, percentile, seed 0"
+ },
+ "inputs": {
+  "check_set": "check_set.jsonl",
+  "ours": "v23/runs/pred_v23-ck1704.jsonl (variant untagged, v1.1 (a))",
+  "fable": "pred_claude-fable-5.2-9shot-retrieved.jsonl"
+ },
+ "pilot": null,
+ "n_rows": 382,
+ "n_rows_without_vi": 332,
+ "arms": {
+  "plain": {
+   "per": 0.5027,
+   "per_lang_macro": 0.5095,
+   "em_agnostic": 0.0576,
+   "fidelity_per": null,
+   "slash_spoken": 0,
+   "per_by_lang": {
+    "ar": 0.4708,
+    "de": 0.4705,
+    "es": 0.412,
+    "fr": 0.4908,
+    "it": 0.2772,
+    "pl": 0.4758,
+    "tr": 0.6543,
+    "vi": 0.8244
+   }
+  },
+  "gold": {
+   "per": 0.4432,
+   "per_lang_macro": 0.4484,
+   "em_agnostic": 0.089,
+   "fidelity_per": 0.4432,
+   "slash_spoken": 4,
+   "per_by_lang": {
+    "ar": 0.3747,
+    "de": 0.435,
+    "es": 0.4146,
+    "fr": 0.4096,
+    "it": 0.199,
+    "pl": 0.4044,
+    "tr": 0.5579,
+    "vi": 0.7916
+   }
+  },
+  "ours": {
+   "per": 0.4877,
+   "per_lang_macro": 0.4893,
+   "em_agnostic": 0.0681,
+   "fidelity_per": 0.4626,
+   "slash_spoken": 3,
+   "per_by_lang": {
+    "ar": 0.4378,
+    "de": 0.5645,
+    "es": 0.4742,
+    "fr": 0.4372,
+    "it": 0.2488,
+    "pl": 0.4166,
+    "tr": 0.522,
+    "vi": 0.8131
+   }
+  },
+  "fable": {
+   "per": 0.4784,
+   "per_lang_macro": 0.4796,
+   "em_agnostic": 0.0759,
+   "fidelity_per": 0.4406,
+   "slash_spoken": 4,
+   "per_by_lang": {
+    "ar": 0.4144,
+    "de": 0.4297,
+    "es": 0.5297,
+    "fr": 0.4952,
+    "it": 0.2075,
+    "pl": 0.4121,
+    "tr": 0.5055,
+    "vi": 0.8429
+   }
+  }
+ },
+ "comparisons": {
+  "ours-plain": {
+   "diff": -0.0149,
+   "ci95": [
+    -0.049,
+    0.0233
+   ],
+   "better": 120,
+   "worse": 106,
+   "tied": 156
+  },
+  "fable-plain": {
+   "diff": -0.0243,
+   "ci95": [
+    -0.0592,
+    0.009
+   ],
+   "better": 131,
+   "worse": 93,
+   "tied": 158
+  },
+  "ours-fable": {
+   "diff": 0.0093,
+   "ci95": [
+    -0.0217,
+    0.0437
+   ],
+   "better": 59,
+   "worse": 69,
+   "tied": 254
+  },
+  "gold-plain": {
+   "diff": -0.0595,
+   "ci95": [
+    -0.089,
+    -0.0307
+   ],
+   "better": 143,
+   "worse": 74,
+   "tied": 165
+  }
+ },
+ "arms_without_vi": {
+  "plain": 0.4542,
+  "gold": 0.3907,
+  "ours": 0.4387,
+  "fable": 0.4235
+ },
+ "comparisons_without_vi": {
+  "ours-plain": {
+   "diff": -0.0155,
+   "ci95": [
+    -0.0551,
+    0.0283
+   ],
+   "better": 113,
+   "worse": 99,
+   "tied": 120
+  },
+  "fable-plain": {
+   "diff": -0.0307,
+   "ci95": [
+    -0.0693,
+    0.0072
+   ],
+   "better": 121,
+   "worse": 82,
+   "tied": 129
+  },
+  "ours-fable": {
+   "diff": 0.0152,
+   "ci95": [
+    -0.0208,
+    0.0538
+   ],
+   "better": 49,
+   "worse": 61,
+   "tied": 222
+  },
+  "gold-plain": {
+   "diff": -0.0635,
+   "ci95": [
+    -0.0968,
+    -0.0308
+   ],
+   "better": 129,
+   "worse": 68,
+   "tied": 135
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+  "check_rows": 382,
+  "check_ids": 349,
+  "reassigned_ipa": 33,
+  "base_v2prompt": {
+    "historical_last_per_id": {
+      "per": 0.35562597669927515,
+      "exact": 0.1806282722513089,
+      "exact_count": 69,
+      "language_accuracy": 0.7277486910994765,
+      "language_correct": 278
+    },
+    "row_reference_sensitivity": {
+      "per": 0.35244098542527863,
+      "exact": 0.17801047120418848,
+      "exact_count": 68,
+      "language_accuracy": 0.7277486910994765,
+      "language_correct": 278
+    }
+  },
+  "v23": {
+    "historical_last_per_id": {
+      "per": 0.20104084397278116,
+      "exact": 0.4397905759162304,
+      "exact_count": 168,
+      "language_accuracy": 0.8848167539267016,
+      "language_correct": 338
+    },
+    "row_reference_sensitivity": {
+      "per": 0.20709606710915612,
+      "exact": 0.4293193717277487,
+      "exact_count": 164,
+      "language_accuracy": 0.8848167539267016,
+      "language_correct": 338
+    }
+  },
+  "selection_subset": {
+    "n": 424,
+    "sample": 600,
+    "v11a": 0.35213863473583,
+    "v23": 0.23205524673144556
+  },
+  "v11a_historical_untagged_per": 0.17661461575074142,
+  "card_historical_last_per_id": {
+    "base_v2prompt_tagged": {
+      "per": 0.31104116941813276,
+      "exact": 85,
+      "strict": 55
+    },
+    "base_v2prompt_untagged": {
+      "per": 0.35562597669927515,
+      "exact": 69,
+      "strict": 37
+    },
+    "v23_tagged": {
+      "per": 0.15775920559951973,
+      "exact": 189,
+      "strict": 168
+    },
+    "v23_untagged": {
+      "per": 0.20104084397278116,
+      "exact": 168,
+      "strict": 148
+    },
+    "v23_untagged_vi": {
+      "rows": 50,
+      "per": 0.40886979686979685
+    }
+  },
+  "sha256": {
+    "check": "33fc7c085a567d075b1c2f7341fe28c0431f0f58ec8a0120f9d42c0bf4a78dc5",
+    "selection_pool": "0be03b5dd1b04611304f27d2e85638e6f5413dac70e8f4986368b4c58453e44c",
+    "v11a_train_filter": "a19e8afc04ff66124efcff703a25f20253909c8c70303f923040d00ab34cdbbd",
+    "base_check": "819c78e347951c0a7466f4acca844482190d1835c78c08e8b5f0d171c69cc050",
+    "v23_check": "1eab9de20b1d84bc17ee9ddb333342144d5e5f036b184b0975b2212ae956a25a",
+    "v11a_selection": "23e96bf6771691bee0ba24e6e9af7188a2bad6b13a7b55bd9760b0ac2e17cf36",
+    "v23_selection": "9f2b7e4ca1163fc732617d05ad2888279696ec5343e8b6a93d8fc3291cf55d95",
+    "v11a_check": "2f8ed528f2ecc7644bcdf33e6d81fb191132664b2697e5818ffdf515f44130a8",
+    "check/ipa_metrics.py": "fbb47b33b2420018a0268a5d851fcdb6ca79839fe77745fce391334553f91596",
+    "eval/contamination.py": "a21c0afbcaa7978c34e08b36dbf641fe6c1f7cbc30af7740fc8537783214f629",
+    "eval/run_eval.py": "f2e61e64dc32c76534ad6b31dc5f51a763da660b1a816f24b451ead7bba44592"
+  }
+}
